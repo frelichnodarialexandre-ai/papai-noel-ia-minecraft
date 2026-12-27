@@ -1,0 +1,5 @@
+entity.natal:papai_noel.name=Papai Noel
+item.spawn_egg.entity.natal:papai_noel.name=Invocar Papai Noel
+entity.natal:treno.name=Trenó do Papai Noel
+item.spawn_egg.entity.natal:treno.name=Invocar Trenó do Papai Noel
+item.natal:saco_presentes.name=Saco de Presentes do Papai Noel

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Papai Noel IA",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "saco_presentes": {
+      "textures": "textures/items/saco_presentes"
+    }
+  }
+}

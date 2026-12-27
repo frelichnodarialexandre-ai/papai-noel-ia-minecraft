@@ -1,0 +1,40 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "natal.papai_noel.hohoho": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mob/villager/yes1",
+          "pitch": 0.78,
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/mob/villager/yes2",
+          "pitch": 0.75,
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/mob/villager/yes3",
+          "pitch": 0.8,
+          "volume": 1.0
+        }
+      ]
+    },
+    "natal.papai_noel.aparecer": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/note/bell",
+          "pitch": 1.15,
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/note/bell",
+          "pitch": 1.35,
+          "volume": 0.9
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "natal:papai_noel",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/papai_noel"
+      },
+      "geometry": {
+        "default": "geometry.papai_noel"
+      },
+      "animations": {
+        "look_at_target": "animation.papai_noel.look_at_target",
+        "idle": "animation.papai_noel.idle",
+        "walk": "animation.papai_noel.walk",
+        "entregar": "animation.papai_noel.entregar",
+        "controlador_movimento": "controller.animation.papai_noel.movimento"
+      },
+      "scripts": {
+        "animate": [
+          "controlador_movimento"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.papai_noel"
+      ],
+      "spawn_egg": {
+        "base_color": "#C41E24",
+        "overlay_color": "#FFFFFF"
+      }
+    }
+  }
+}

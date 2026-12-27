@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Papai Noel IA (Recursos)",
+    "description": "Visual clássico quadrado do Papai Noel com gorro 3D, barba em relevo, animações e efeitos natalinos. 100% offline.",
+    "uuid": "a91d5136-962a-4b2d-89fa-6674252a99e6",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 120]
+  },
+  "modules": [
+    {
+      "description": "Recursos visuais, modelo 3D, textura 64x64 e animações do Papai Noel",
+      "type": "resources",
+      "uuid": "f9fcf219-6f4d-4292-ad98-d791db864afb",
+      "version": [1, 0, 0]
+    }
+  ]
+}

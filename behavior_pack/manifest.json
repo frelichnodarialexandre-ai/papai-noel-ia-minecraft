@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Papai Noel IA (Comportamento)",
+    "description": "Mob do Papai Noel com IA local em JavaScript e sistema de presentes infinitos pelo chat (+8.000 combinações). 100% offline.",
+    "uuid": "75ad62ac-a084-4629-ade8-87ae111960f4",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 120]
+  },
+  "modules": [
+    {
+      "description": "Definições de entidade do Papai Noel",
+      "type": "data",
+      "uuid": "ac27261a-36e1-4c66-b12c-7caded7c0e9d",
+      "version": [1, 0, 0]
+    },
+    {
+      "description": "IA local e sistema de presentes infinitos do Papai Noel",
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "5a7f2747-3b0e-4d35-a65e-67bada360480",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a91d5136-962a-4b2d-89fa-6674252a99e6",
+      "version": [1, 0, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    }
+  ]
+}
