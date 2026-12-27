@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.40",
+  "format_version": "1.20.80",
   "minecraft:entity": {
     "description": {
       "identifier": "natal:treno",
@@ -23,19 +23,19 @@
         "triggers": [
           {
             "cause": "fall",
-            "deals_damage": "no"
+            "deals_damage": false
           },
           {
             "cause": "fire",
-            "deals_damage": "no"
+            "deals_damage": false
           },
           {
             "cause": "fire_tick",
-            "deals_damage": "no"
+            "deals_damage": false
           },
           {
             "cause": "lava",
-            "deals_damage": "no"
+            "deals_damage": false
           }
         ]
       },
@@ -60,6 +60,8 @@
         "can_path_over_water": true,
         "avoid_damage_blocks": true
       },
+      "minecraft:is_tamed": {},
+      "minecraft:is_saddled": {},
       "minecraft:rideable": {
         "seat_count": 2,
         "family_types": ["player", "papai_noel"],
@@ -78,7 +80,6 @@
         ]
       },
       "minecraft:input_ground_controlled": {},
-      "minecraft:is_saddled": {},
       "minecraft:physics": {},
       "minecraft:pushable": {
         "is_pushable": true,

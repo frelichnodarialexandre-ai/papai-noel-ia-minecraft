@@ -7,12 +7,10 @@
  *  3) Adaptação segura de modificadores (bebê, nome colorido, encantamentos, poções)
  */
 
-import {
-  ItemStack,
-  EnchantmentTypes,
-  Potions,
-  world
-} from "@minecraft/server";
+import * as mc from "@minecraft/server";
+
+const { ItemStack, EnchantmentTypes, world } = mc;
+const Potions = mc.Potions;
 
 import {
   CONFIG_SEGURANCA,

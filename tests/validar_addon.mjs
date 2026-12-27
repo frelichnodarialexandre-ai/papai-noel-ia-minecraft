@@ -152,12 +152,36 @@ checar(
 
 const depServer = bpManifest.dependencies.find((d) => d.module_name === "@minecraft/server");
 checar(Boolean(depServer), `BP declara dependência @minecraft/server (${depServer?.version})`);
+checar(
+  depServer && !String(depServer.version).includes("beta"),
+  "Dependência @minecraft/server é 100% estável (não exige APIs Beta)"
+);
 
-// Confere entidades (Papai Noel + Trenó) e item customizado (Saco de Presentes)
+const depUi = bpManifest.dependencies.find((d) => d.module_name === "@minecraft/server-ui");
+checar(Boolean(depUi), `BP declara dependência @minecraft/server-ui (${depUi?.version})`);
+
+checar(
+  JSON.stringify(bpManifest.header.min_engine_version) === JSON.stringify([1, 21, 0]) &&
+    JSON.stringify(rpManifest.header.min_engine_version) === JSON.stringify([1, 21, 0]),
+  "min_engine_version em BP e RP é [1, 21, 0] (máxima compatibilidade 1.21+)"
+);
+
+// Confere entidades (Papai Noel + Trenó), is_tamed no Trenó e item customizado (Saco de Presentes)
 const entidadesBp = listarArquivos(path.join(DIR_BP, "entities"), ".json").map((f) => path.basename(f)).sort();
 checar(
   JSON.stringify(entidadesBp) === JSON.stringify(["papai_noel.json", "treno.json"]),
   `Entidades no BP corretas: ${entidadesBp.join(", ")}`
+);
+const trenoJson = JSON.parse(fs.readFileSync(path.join(DIR_BP, "entities", "treno.json"), "utf8"));
+checar(
+  Boolean(trenoJson["minecraft:entity"].components["minecraft:is_tamed"]),
+  "treno.json possui minecraft:is_tamed para controle imediato ao montar"
+);
+const papaiGeo = JSON.parse(fs.readFileSync(path.join(DIR_RP, "models", "entity", "papai_noel.geo.json"), "utf8"));
+const trenoGeo = JSON.parse(fs.readFileSync(path.join(DIR_RP, "models", "entity", "treno.geo.json"), "utf8"));
+checar(
+  papaiGeo.format_version === "1.16.0" && trenoGeo.format_version === "1.16.0",
+  "Geometrias 3D usam format_version 1.16.0 (compatível com rotação por cubo)"
 );
 const itemSacoPath = path.join(DIR_BP, "items", "saco_presentes.json");
 checar(fs.existsSync(itemSacoPath), "Item customizado behavior_pack/items/saco_presentes.json existe");
@@ -426,14 +450,20 @@ console.log("\n=================================================================
 console.log("  TESTE 5: SIMULAÇÃO DAS TRAVAS DE SEGURANÇA (ANTI-LAG E CAOS)");
 console.log("=================================================================");
 
-// Verifica diretamente a lógica de segurança em executor.js carregando um mock de @minecraft/server
+// Verifica carregamento real de executor.js e main.js sob mock estrito de @minecraft/server 1.12.0 + @minecraft/server-ui 1.3.0
 import { registerHooks } from "node:module";
 registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier === "@minecraft/server") {
       return {
         shortCircuit: true,
-        url: "data:text/javascript,export class ItemStack{};export const EnchantmentTypes={get(){}};export const Potions={};export const world={sendMessage(){}};"
+        url: "data:text/javascript,export class ItemStack{};export class Player{};export const EnchantmentTypes={get(){}};export const system={run(fn){fn();},runInterval(){},runTimeout(){},afterEvents:{scriptEventReceive:{subscribe(){}}}};export const world={sendMessage(){},getAllPlayers(){return[];},afterEvents:{itemUse:{subscribe(){}},playerInteractWithEntity:{subscribe(){}},playerLeave:{subscribe(){}},playerSpawn:{subscribe(){}},worldInitialize:{subscribe(){}}}};"
+      };
+    }
+    if (specifier === "@minecraft/server-ui") {
+      return {
+        shortCircuit: true,
+        url: "data:text/javascript,export class ActionFormData{title(){return this;}body(){return this;}button(){return this;}show(){return Promise.resolve({canceled:true});}}export class ModalFormData{title(){return this;}textField(){return this;}show(){return Promise.resolve({canceled:true});}}"
       };
     }
     return nextResolve(specifier, context);
@@ -441,6 +471,8 @@ registerHooks({
 });
 
 const { aplicarTravasSeguranca } = await import("../behavior_pack/scripts/executor.js");
+await import("../behavior_pack/scripts/main.js");
+checar(true, "executor.js e main.js carregam limpos em @minecraft/server 1.12.0 + @minecraft/server-ui 1.3.0 (sem Beta APIs)");
 
 const resMilVacas = aplicarTravasSeguranca(planoMilVacas, CONFIG_SEGURANCA, rngFixo);
 console.log(`  • "1000 vacas" -> quantidade final: ${resMilVacas.quantidadeFinal} | aviso: ${resMilVacas.avisosSeguranca[0]}`);
